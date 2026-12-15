@@ -1,12 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:murphy_duhe_wedding/nav_url_builder.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+String buildGoogleMapsUrl(String address) {
+  final encodedAddress = Uri.encodeComponent(address.trim());
+
+  return 'https://www.google.com/maps/dir/'
+      '?api=1'
+      '&destination=$encodedAddress'
+      '&travelmode=driving'
+      '&dir_action=navigate';
+}
+
+Future<bool> navigateToAddress(String address) async {
+  return launchUrl(
+    Uri.parse(buildGoogleMapsUrl(address)),
+    mode: LaunchMode.externalApplication,
+    webOnlyWindowName: '_blank',
+  );
+}
 
 void main() {
   runApp(const MyApp());
 }
-
-final String navURL = buildGoogleMapsUrl("5010 US-431, Brownsboro, AL 35741");
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -25,25 +40,16 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  Future<bool> navigateToAddress() async {
-    final uri = Uri.https('www.google.com', '/maps/dir/', {
-      'api': '1',
-      'destination': navURL,
-      'travelmode': 'driving',
-      'dir_action': 'navigate',
-    });
-
-    return await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("COMING SOON!")),
-      body: TextButton(
-        child: Text("Navigate"),
-        onPressed: () => navigateToAddress(),
-      ),
+      body: Column(),
+      // TextButton(
+      //   child: Text("Navigate"),
+      //   onPressed: () =>
+      //       navigateToAddress('5010 US-431, Brownsboro, AL 35741, USA'),
+      // ),
     );
   }
 }
